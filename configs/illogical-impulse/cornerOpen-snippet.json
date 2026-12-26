@@ -1,0 +1,15 @@
+{
+  "sidebar": {
+    "cornerOpen": {
+      "bottom": false,
+      "clickless": true,
+      "clicklessCornerEnd": false,
+      "clicklessCornerVerticalOffset": 1,
+      "cornerRegionHeight": 5,
+      "cornerRegionWidth": 250,
+      "enable": true,
+      "valueScroll": true,
+      "visualize": false
+    }
+  }
+}

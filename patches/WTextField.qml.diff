@@ -1,0 +1,10 @@
+--- a/.config/quickshell/ii/modules/waffle/looks/WTextField.qml
++++ b/.config/quickshell/ii/modules/waffle/looks/WTextField.qml
+@@ -1,6 +1,6 @@
+ import qs.modules.common
+ import QtQuick
+-import QtQuick.Controls.FluentWinUI3
++// Ubuntu/Pop Qt does not ship FluentWinUI3; use the Basic Controls style.
+ import QtQuick.Controls
+ 
+ TextField {

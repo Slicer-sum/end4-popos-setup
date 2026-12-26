@@ -1,0 +1,35 @@
+local home_dir = os.getenv("HOME")
+
+-- Wayland
+hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
+
+-- Applications
+local xdg_data_dirs_old = os.getenv("XDG_DATA_DIRS") or ""
+hl.env("XDG_DATA_DIRS", home_dir .. "/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share:" .. xdg_data_dirs_old)
+
+-- Themes
+hl.env("QT_QPA_PLATFORM", "wayland;xcb")
+hl.env("QT_QPA_PLATFORMTHEME", "kde")
+hl.env("XDG_MENU_PREFIX", "plasma-")
+
+-- Virtual environment
+hl.env("ILLOGICAL_IMPULSE_VIRTUAL_ENV", home_dir .. "/.local/state/quickshell/.venv")
+
+
+-- Pop!_OS Qt modules installed under the user profile.
+local function prepend_unique_path(env_name, entry)
+    local seen = { [entry] = true }
+    local parts = { entry }
+    local existing = os.getenv(env_name) or ""
+    for part in string.gmatch(existing, "[^:]+") do
+        if part ~= "" and not seen[part] then
+            seen[part] = true
+            table.insert(parts, part)
+        end
+    end
+    hl.env(env_name, table.concat(parts, ":"))
+end
+
+local end4_qt_lib_dir = home_dir .. "/.local/share/end4/qt6-labs-synchronizer/usr/lib/x86_64-linux-gnu"
+prepend_unique_path("QML_IMPORT_PATH", end4_qt_lib_dir .. "/qt6/qml")
+prepend_unique_path("LD_LIBRARY_PATH", end4_qt_lib_dir)
