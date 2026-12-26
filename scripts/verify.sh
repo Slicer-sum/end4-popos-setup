@@ -32,6 +32,5 @@ jq '.sidebar.cornerOpen' "$HOME/.config/illogical-impulse/config.json"
 if [ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ] || hyprctl instances >/dev/null 2>&1; then
   printf '\n== Live Hyprland ==\n'
   hyprctl configerrors
-  hyprctl -j layers | jq '[.[] | .levels[][] | select(.namespace | startswith("quickshell") or .namespace == "ml4w-wallpaper-carousel")] | map(.namespace)'
-  hyprctl binds -j | jq -r '.[] | select(.key == "W" or .key == "T") | "\(.modmask)\t\(.key)\t\(.description)"'
+  hyprctl -j layers | jq '[.[] | .levels[][] | select(.namespace | startswith("quickshell"))] | map(.namespace)'
 fi
